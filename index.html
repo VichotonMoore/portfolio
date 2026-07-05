@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicente Vega</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --border: #242424;
+      --text: #f0f0f0;
+      --muted: #666;
+      --accent: #b8f24a;
+      --accent-dim: rgba(184, 242, 74, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14,14,14,0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0e0e0e;
+      padding: 14px 28px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 14px 28px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-secondary:hover { border-color: var(--muted); }
+
+    .hero-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      filter: grayscale(20%);
+      flex-shrink: 0;
+    }
+
+    .hero-photo-placeholder {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      flex-shrink: 0;
+    }
+
+    /* STACK STRIP */
+    .stack-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 48px;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .stack-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 48px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 48px;
+      line-height: 1.1;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .project-card {
+      background: var(--surface);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card:hover {
+      background: #1c1c1c;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .project-icon {
+      font-size: 28px;
+    }
+
+    .project-arrow {
+      color: var(--muted);
+      font-size: 18px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover .project-arrow {
+      color: var(--accent);
+      transform: translate(3px, -3px);
+    }
+
+    .project-name {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid rgba(184,242,74,0.25);
+      padding: 3px 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--accent); }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+    }
+
+    .interests {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .interest-item {
+      background: var(--surface);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .interest-item:hover {
+      background: var(--accent-dim);
+      color: var(--text);
+    }
+
+    .interest-icon { font-size: 18px; }
+
+    /* CONTACT */
+    .contact-box {
+      border: 1px solid var(--border);
+      padding: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .contact-text h3 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .contact-text p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero-photo, .hero-photo-placeholder { width: 120px; height: 120px; }
+      section { padding: 64px 24px; }
+      .stack-strip { padding: 20px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-box { padding: 36px 24px; }
+      footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VV</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Disponible para proyectos</div>
+      <h1>Construyo cosas<br>con <span>IA</span> y código.</h1>
+      <p class="hero-desc">
+        Vibecoder basado en Chile. Aprendo rápido, construyo más rápido.
+        Automatizaciones, bots, herramientas web — si tiene que ver con IA, me interesa.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+        <a href="#contacto" class="btn-secondary">Trabajemos juntos</a>
+      </div>
+    </div>
+    <!-- REEMPLAZA ESTO CON TU FOTO: cambia la línea de abajo -->
+    <img src="foto.jpeg" alt="Vicente" class="hero-photo" />
+  </div>
+</div>
+
+<!-- STACK STRIP -->
+<div class="stack-strip">
+  <span class="stack-item">Python</span>
+  <span class="stack-item">Flask</span>
+  <span class="stack-item">SQLite</span>
+  <span class="stack-item">Telegram API</span>
+  <span class="stack-item">Groq / LLaMA</span>
+  <span class="stack-item">HTML · CSS · JS</span>
+  <span class="stack-item">Vercel</span>
+  <span class="stack-item">PythonAnywhere</span>
+  <span class="stack-item">GitHub</span>
+  <span class="stack-item">n8n · Make</span>
+</div>
+
+<!-- PROJECTS -->
+<section id="proyectos">
+  <div class="section-label">Proyectos</div>
+  <h2>Lo que he construido</h2>
+
+  <div class="projects-grid">
+
+    <!-- PEPE BOT -->
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-icon">🤖</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Pepe Bot</div>
+      <div class="project-desc">
+        Bot de Telegram con IA conversacional. Responde con personalidad chilena,
+        recuerda conversaciones anteriores con base de datos, y corre 24/7 en la nube.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Groq API</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">PythonAnywhere</span>
+      </div>
+      <div class="project-links">
+       <span class="project-link" style="cursor:default;">⌥ Código privado</span>
+      </div>
+    </div>
+
+    <!-- URL SHORTENER -->
+    <a href="https://vichoton.pythonanywhere.com" target="_blank" class="project-card">
+      <div class="project-header">
+        <span class="project-icon">🔗</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">URL Shortener</div>
+      <div class="project-desc">
+        Acortador de URLs con backend propio, base de datos y contador de clicks.
+        Deployado en producción y disponible públicamente.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">PythonAnywhere</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vichotonmoore/url-shortener" target="_blank" class="project-link" onclick="e=>e.stopPropagation()">
+          ⌥ GitHub
+        </a>
+        <a href="https://vichoton.pythonanywhere.com" target="_blank" class="project-link">
+          ↗ Live
+        </a>
+      </div>
+    </a>
+
+    <!-- COLOR PALETTE -->
+    <a href="https://color-palette-iota-sooty.vercel.app" target="_blank" class="project-card">
+      <div class="project-header">
+        <span class="project-icon">🎨</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-name">Color Palette Generator</div>
+      <div class="project-desc">
+        Generador de paletas de colores con 3 modos (análogo, complementario, aleatorio),
+        bloqueo de colores y copia al portapapeles. Pura UI, sin backend.
+      </div>
+      <div class="project-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Vercel</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vichotonmoore/color-palette" target="_blank" class="project-link">
+          ⌥ GitHub
+        </a>
+        <a href="https://color-palette-iota-sooty.vercel.app" target="_blank" class="project-link">
+          ↗ Live
+        </a>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="sobre-mi">
+  <div class="section-label">Sobre mí</div>
+  <h2>Builder, no developer</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        No soy programador tradicional. Soy alguien que <strong>aprende rápido</strong>,
+        entiende los sistemas, y usa IA como herramienta para construir cosas reales
+        en tiempo récord.
+      </p>
+      <p>
+        Basado en Quilpué, Chile. Técnico en Energías Renovables (UTFSM)
+        y entusiasta de todo lo que tenga que ver con IA, negocios y tecnología.
+      </p>
+      <p>
+        Mi stack favorito: encontrar el problema, entender qué necesita,
+        construirlo con las herramientas correctas. <strong>Vibecoding a full.</strong>
+      </p>
+    </div>
+
+    <div class="interests">
+      <div class="interest-item">
+        <span class="interest-icon">🤖</span> IA &amp; Automatización
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">💼</span> Negocios digitales
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">🚴</span> Deporte &amp; Longevidad
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">🌎</span> Viajes
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">🎵</span> Música
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">📈</span> Ventas &amp; Growth
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="section-label">Contacto</div>
+  <div class="contact-box">
+    <div class="contact-text">
+      <h3>¿Tienes un proyecto?</h3>
+      <p>Bots, automatizaciones, herramientas web — hablemos.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:vicentevegasan@gmail.com" class="btn-primary">vicentevegasan@gmail.com</a>
+      <a href="https://github.com/vichotonmoore" target="_blank" class="btn-secondary">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vicente Vega — Quilpué, Chile</p>
+  <p>Construido con código + IA · 2025</p>
+</footer>
+
+</body>
+</html>
